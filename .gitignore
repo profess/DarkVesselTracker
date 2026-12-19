@@ -1,1 +1,16 @@
-/data/AIS_2024_12_29.csv
+# build output
+build/
+cmake-build-*/
+out/
+
+# IDE / tooling
+.idea/
+.vscode/
+.venv/
+.DS_Store
+
+# large downloaded AIS data (see scripts/download_noaa_ais.sh)
+data/AIS_*.csv
+data/*.zip
+data/data/
+*.jsonl

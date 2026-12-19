@@ -1,3 +1,8 @@
+"""Drops the unused middle columns from a World Port Index CSV export.
+
+Used while building data/port_dataset.csv (index, region, port name, lat, lon).
+usage: python3 scripts/filter_ports.py <wpi_export.csv> <output.csv>
+"""
 import csv
 import sys
 

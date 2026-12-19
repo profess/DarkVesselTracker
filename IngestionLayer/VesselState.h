@@ -1,11 +1,6 @@
-//
-// Created by Mark on 3/1/26.
-//
-
 #ifndef VESSELSTATE_H
 #define VESSELSTATE_H
 
-#include "../DataSource/PositionUpdate.h"
 #include <cstdint>
 
 struct VesselState {
@@ -25,4 +20,4 @@ struct VesselState {
     double dark_start_sog = 0.0;
 };
 
-#endif //VESSELSTATE_H
+#endif  // VESSELSTATE_H

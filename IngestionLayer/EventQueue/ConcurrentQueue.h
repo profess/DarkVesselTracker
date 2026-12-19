@@ -28,6 +28,10 @@ public:
         return true;
     }
 
+    bool empty() {
+        std::lock_guard<std::mutex> lg(m);
+        return q.empty();
+    }
 
 private:
     std::queue<T> q;
@@ -35,4 +39,3 @@ private:
 };
 
 #endif //CONCURRENTQUEUE_H
-

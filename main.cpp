@@ -9,7 +9,12 @@ int main() {
     SpatialIndex spatialIndex;
     PortLoader::loadPortsFromCSV("/Users/markseeliger/Coding/VesselDetect/data/port_dataset.csv", spatialIndex);
 
-    VesselTracker tracker(spatialIndex, 3600);
+    DetectionConfig detectionConfig;
+    detectionConfig.darkThresholdSeconds = 3600;
+    detectionConfig.nearPortRadiusMeters = 10000.0;
+    detectionConfig.minimumOpenWaterSpeedKnots = 2.0;
+
+    VesselTracker tracker(spatialIndex, detectionConfig);
 
     std::thread monitor(&VesselTracker::monitorLoop, &tracker);
     std::thread dark_event_scanner(&VesselTracker::eventProcessor, &tracker);

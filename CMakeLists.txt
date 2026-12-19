@@ -28,10 +28,16 @@ add_executable(testDataSource
         Test/DataSourceTest.cpp
 )
 
+add_executable(testVesselTracker
+        Test/VesselTrackerTest.cpp
+)
+
 
 target_link_libraries(VesselDetect PRIVATE DataSource)
 
 target_link_libraries(testDataSource PRIVATE DataSource GTest::gtest_main)
+target_link_libraries(testVesselTracker PRIVATE DataSource GTest::gtest_main)
 
 include(GoogleTest)
 gtest_discover_tests(testDataSource)
+gtest_discover_tests(testVesselTracker)

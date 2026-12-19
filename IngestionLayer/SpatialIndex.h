@@ -24,7 +24,7 @@ public:
     }
 
     // Check if a position is near any port within radius_meters
-    bool isNearPort(double lat, double lon, double radius_meters) const {
+    [[nodiscard]] bool isNearPort(double lat, double lon, double radius_meters) const {
         for (const auto& port : ports_) {
             double distance = haversine(lat, lon, port.first, port.second);
             if (distance <= radius_meters) {
